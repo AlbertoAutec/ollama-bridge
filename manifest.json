@@ -1,0 +1,15 @@
+{
+  "name": "ollama-direct",
+  "description": "Interroga direttamente il server Ollama aziendale tramite Copilot Chat",
+  "schema_version": "v1",
+  "capabilities": {
+    "openapi": {
+      "url": "http://<IP_O_HOSTNAME>:<PORTA>/openapi.yaml",
+      "auth": {
+        "type": "bearer",
+        "instructions": "Inserisci il token API fornito dal reparto IT per Ollama"
+      }
+    }
+  },
+  "instructions_for_model": "Quando l'utente usa @ollama-direct, invia il prompt a /api/generate e mostra il campo 'response' della risposta."
+}

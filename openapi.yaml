@@ -1,0 +1,71 @@
+openapi: 3.0.1
+info:
+  title: Ollama API
+  version: 1.0.0
+servers:
+  - url: http://<IP_O_HOSTNAME>:<PORTA>/
+paths:
+  /api/generate:
+    post:
+      summary: Generate text from an Ollama model
+      operationId: generateText
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - model
+                - prompt
+              properties:
+                model:
+                  type: string
+                  description: Nome del modello installato su Ollama
+                  example: llama3.1:8b
+                prompt:
+                  type: string
+                  description: Testo di input per il modello
+                  example: Scrivi una funzione Python che calcola la media di una lista
+                stream:
+                  type: boolean
+                  description: Se true, risposta in streaming. Per Copilot usare false.
+                  default: false
+                  example: false
+                options:
+                  type: object
+                  description: Parametri extra di generazione
+                  properties:
+                    temperature:
+                      type: number
+                      description: Controlla la creatività del testo (0 = deterministico)
+                      example: 0.3
+                    num_predict:
+                      type: integer
+                      description: Numero massimo di token da generare
+                      example: 200
+      responses:
+        "200":
+          description: Risposta generata con successo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  model:
+                    type: string
+                    description: Nome del modello usato
+                  created_at:
+                    type: string
+                    description: Timestamp della generazione
+                  response:
+                    type: string
+                    description: Testo generato dal modello
+                  done:
+                    type: boolean
+                    description: True se la generazione è completata
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
